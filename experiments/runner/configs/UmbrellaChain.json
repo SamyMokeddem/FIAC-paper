@@ -1,0 +1,142 @@
+{
+  "defaults": {
+    "env_name": "bsuite/UmbrellaChain-v0",
+    "env_kwargs": {
+      "chain_length": 50,
+      "n_distractor": 0
+    },
+    "batch_size": 256,
+    "rollout_length": 50,
+    "total_timesteps": 20000000.0,
+    "eval_batch_size": 1024,
+    "eval_interval": 25,
+    "eval_rollout_length": 50,
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "experiments": [
+    {
+      "name": "UmbrellaChain-A2C",
+      "algo": "A2C",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        1.0
+      ]
+    },
+    {
+      "name": "UmbrellaChain-V-TD-AC",
+      "algo": "V_TD_AC",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ]
+    },
+    {
+      "name": "UmbrellaChain-Q-TD-AC",
+      "algo": "Q_TD_AC",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ]
+    },
+    {
+      "name": "UmbrellaChain-FIAC",
+      "algo": "FIAC",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "future_window_k_state": [
+        20
+      ],
+      "future_window_k_action": [
+        20
+      ]
+    },
+    {
+      "name": "UmbrellaChain-FIAC-scalar-z",
+      "algo": "FIAC_scalar_z",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "gamma": [
+        1.0
+      ]
+    },
+    {
+      "name": "UmbrellaChain-FIAC-scalar-masked",
+      "algo": "FIAC_scalar_masked",
+      "lr": [
+        5e-05,
+        0.0001,
+        0.00025
+      ],
+      "entropy_coef": [
+        0.0,
+        0.0001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "gamma": [
+        1.0
+      ]
+    }
+  ]
+}

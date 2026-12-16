@@ -1,0 +1,83 @@
+{
+  "name": "Figure1-NoisyFrozenLake-8x8",
+  "project": "FIAC",
+  "filters": {
+    "env": [
+      "NoisyFrozenLake-v1"
+    ],
+    "algorithm": [
+      "FIAC",
+      "V_TD_AC",
+      "Q_TD_AC",
+      "A2C"
+    ],
+    "extra_conditions": [
+      {
+        "$or": [
+          {
+            "config.algorithm": {
+              "$ne": "A2C"
+            }
+          },
+          {
+            "config.lambda_coef": 1.0
+          }
+        ]
+      },
+      {
+        "$or": [
+          {
+            "config.algorithm": {
+              "$ne": "FIAC"
+            }
+          },
+          {
+            "$and": [
+              {
+                "config.future_window_k_state": 20
+              },
+              {
+                "config.future_window_k_action": 20
+              },
+              {
+                "config.future_window_k_reward": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "variant_fields": [
+    "env"
+  ],
+  "hp_cols": [
+    "lr",
+    "entropy_coef",
+    "lambda_coef",
+    "gamma",
+    "future_window_k_state",
+    "future_window_k_action",
+    "future_window_k_reward"
+  ],
+  "rank_by": "auc_smoothed_mean_episode_return",
+  "top_k": 1,
+  "x": "_step",
+  "x_label": "update step",
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "plots": [
+    {
+      "name": "train",
+      "metric": "mean_discounted_episode_return",
+      "smooth_window": 120
+    },
+    {
+      "name": "eval",
+      "metric": "eval/mean_discounted_episode_return",
+      "smooth_window": 200
+    }
+  ]
+}

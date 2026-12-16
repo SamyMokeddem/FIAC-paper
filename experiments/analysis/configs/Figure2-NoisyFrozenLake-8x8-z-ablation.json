@@ -1,0 +1,45 @@
+{
+  "name": "Figure2-NoisyFrozenLake-8x8-z-ablation",
+  "project": "FIAC",
+  "filters": {
+    "env": [
+      "NoisyFrozenLake-v1"
+    ],
+    "algorithm": [
+      "FIAC"
+    ],
+    "extra_conditions": [],
+    "name": [
+      "NoisyFrozenLake-8x8-FIAC-z-ablation"
+    ]
+  },
+  "variant_fields": [
+    "env"
+  ],
+  "hp_cols": [
+    "lr",
+    "entropy_coef",
+    "lambda_coef"
+  ],
+  "rank_by": "auc_smoothed_mean_episode_return",
+  "top_k": 1,
+  "curve_field": "k_combo",
+  "x": "_step",
+  "x_label": "update step",
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "plots": [
+    {
+      "name": "train",
+      "metric": "mean_discounted_episode_return",
+      "smooth_window": 120
+    },
+    {
+      "name": "eval",
+      "metric": "eval/mean_discounted_episode_return",
+      "smooth_window": 200
+    }
+  ]
+}

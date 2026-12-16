@@ -1,0 +1,91 @@
+{
+  "defaults": {
+    "env_name": "CartPole-v1",
+    "batch_size": 256,
+    "rollout_length": 128,
+    "total_timesteps": 20000000.0,
+    "eval_batch_size": 1024,
+    "eval_interval": 25,
+    "eval_rollout_length": 128,
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "experiments": [
+    {
+      "name": "CartPole-A2C",
+      "algo": "A2C",
+      "lr": [
+        0.0005,
+        0.001
+      ],
+      "lambda_coef": [
+        1.0
+      ],
+      "entropy_coef": [
+        0.0025
+      ]
+    },
+    {
+      "name": "CartPole-V-TD-AC",
+      "algo": "V_TD_AC",
+      "lr": [
+        0.0005,
+        0.001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "entropy_coef": [
+        0.0025
+      ]
+    },
+    {
+      "name": "CartPole-Q-TD-AC",
+      "algo": "Q_TD_AC",
+      "lr": [
+        0.0005,
+        0.001
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "entropy_coef": [
+        0.0025
+      ]
+    },
+    {
+      "name": "CartPole-FIAC",
+      "algo": "FIAC",
+      "lr": [
+        0.00025,
+        0.0005
+      ],
+      "lambda_coef": [
+        0.0,
+        0.95
+      ],
+      "entropy_coef": [
+        0.0005,
+        0.0025
+      ],
+      "future_window_k_state": [
+        20
+      ],
+      "future_window_k_action": [
+        20
+      ]
+    }
+  ]
+}

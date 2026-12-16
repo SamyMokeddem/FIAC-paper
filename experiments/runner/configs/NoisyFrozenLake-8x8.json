@@ -1,0 +1,130 @@
+{
+  "defaults": {
+    "env_name": "NoisyFrozenLake-v1",
+    "env_kwargs": {
+      "is_slippery": true,
+      "map_name": "8x8",
+      "noise_std": 0.5
+    },
+    "batch_size": 256,
+    "rollout_length": 256,
+    "total_timesteps": 100000000.0,
+    "eval_batch_size": 256,
+    "eval_interval": 25,
+    "eval_rollout_length": 256,
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "experiments": [
+    {
+      "name": "NoisyFrozenLake-8x8-A2C",
+      "algo": "A2C",
+      "lr": [
+        2.5e-05,
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        1.0
+      ],
+      "entropy_coef": [
+        0.0005,
+        0.0001
+      ]
+    },
+    {
+      "name": "NoisyFrozenLake-8x8-V-TD-AC",
+      "algo": "V_TD_AC",
+      "lr": [
+        2.5e-05,
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.0005,
+        0.0001
+      ]
+    },
+    {
+      "name": "NoisyFrozenLake-8x8-Q-TD-AC",
+      "algo": "Q_TD_AC",
+      "lr": [
+        2.5e-05,
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.0005,
+        0.0001
+      ]
+    },
+    {
+      "name": "NoisyFrozenLake-8x8-FIAC",
+      "algo": "FIAC",
+      "lr": [
+        0.00025,
+        0.0005
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.001,
+        0.0005,
+        0.00025
+      ],
+      "future_window_k_state": [
+        20
+      ],
+      "future_window_k_action": [
+        20
+      ]
+    },
+    {
+      "name": "NoisyFrozenLake-8x8-FIAC-z-ablation",
+      "algo": "FIAC",
+      "lr": [
+        0.0001,
+        0.00025,
+        0.0005
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.0001,
+        0.00025,
+        0.0005,
+        0.001
+      ],
+      "future_window_k_state": [
+        0,
+        20
+      ],
+      "future_window_k_action": [
+        0,
+        20
+      ],
+      "future_window_k_reward": [
+        0,
+        20
+      ]
+    }
+  ]
+}

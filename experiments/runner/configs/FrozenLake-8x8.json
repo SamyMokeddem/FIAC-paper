@@ -1,0 +1,95 @@
+{
+  "defaults": {
+    "env_name": "FrozenLake-v1",
+    "env_kwargs": {
+      "is_slippery": true,
+      "map_name": "8x8"
+    },
+    "batch_size": 256,
+    "rollout_length": 256,
+    "total_timesteps": 50000000.0,
+    "eval_batch_size": 1024,
+    "eval_interval": 24,
+    "eval_rollout_length": 256,
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "experiments": [
+    {
+      "name": "FrozenLake-8x8-A2C",
+      "algo": "A2C",
+      "lr": [
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        1.0
+      ],
+      "entropy_coef": [
+        0.001,
+        0.0005
+      ]
+    },
+    {
+      "name": "FrozenLake-8x8-V-TD-AC",
+      "algo": "V_TD_AC",
+      "lr": [
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.001,
+        0.0005
+      ]
+    },
+    {
+      "name": "FrozenLake-8x8-Q-TD-AC",
+      "algo": "Q_TD_AC",
+      "lr": [
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.001,
+        0.0005
+      ]
+    },
+    {
+      "name": "FrozenLake-8x8-FIAC",
+      "algo": "FIAC",
+      "lr": [
+        0.0001,
+        0.00025
+      ],
+      "lambda_coef": [
+        0.95
+      ],
+      "entropy_coef": [
+        0.00025,
+        0.0001
+      ],
+      "future_window_k_state": [
+        20
+      ],
+      "future_window_k_action": [
+        20
+      ]
+    }
+  ]
+}
