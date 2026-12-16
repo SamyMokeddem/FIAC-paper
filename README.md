@@ -3,6 +3,8 @@
 Code for the paper *Future-Informed Actor-Critic* (Samy Mokeddem, Gaspard Lambrechts, Adrien Bolland,
 Damien Ernst), NeurIPS 2026 Workshop on ML×OR.
 
+**Paper:** [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)
+
 FIAC learns a future-informed critic F(s_t, a_t, z_t) by TD. Here z_t is a feature of the future
 truncated trajectory, either exogenous or endogenous. The policy is trained with the future-informed
 policy gradient, where F replaces Q.
@@ -107,7 +109,8 @@ losses mask those steps with `(1 - dones)`.
   title     = {Future-Informed Actor-Critic},
   author    = {Mokeddem, Samy and Lambrechts, Gaspard and Bolland, Adrien and Ernst, Damien},
   booktitle = {NeurIPS 2026 Workshop on Mathematical Foundations and Operational Integration of Machine Learning for Uncertainty-Aware Decision-Making (ML$\times$OR)},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://arxiv.org/abs/XXXX.XXXXX}
 }
 ```
 
