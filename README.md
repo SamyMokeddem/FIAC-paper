@@ -3,7 +3,7 @@
 Code for the paper *Future-Informed Actor-Critic* (Samy Mokeddem, Gaspard Lambrechts, Adrien Bolland,
 Damien Ernst), NeurIPS 2026 Workshop on ML×OR.
 
-**Paper:** [arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)
+**Paper:** [arXiv:2611.09417](https://arxiv.org/abs/2611.09417)
 
 FIAC learns a future-informed critic F(s_t, a_t, z_t) by TD. Here z_t is a feature of the future
 truncated trajectory, either exogenous or endogenous. The policy is trained with the future-informed
@@ -20,9 +20,7 @@ wandb login            # runs log to Weights & Biases; skip it and set WANDB_MOD
 python -m pytest tests/
 ```
 
-`requirements.txt` pins `torch==2.4.1`, and pip's default wheel bundles CUDA. For a CPU-only build or
-another CUDA version, first install torch from <https://pytorch.org/get-started/locally/>, then
-install the requirements. Runs use the GPU automatically when one is visible.
+`requirements.txt` pins `torch==2.4.1`, and pip's default wheel bundles CUDA.
 
 ## Running
 
@@ -110,7 +108,7 @@ losses mask those steps with `(1 - dones)`.
   author    = {Mokeddem, Samy and Lambrechts, Gaspard and Bolland, Adrien and Ernst, Damien},
   booktitle = {NeurIPS 2026 Workshop on Mathematical Foundations and Operational Integration of Machine Learning for Uncertainty-Aware Decision-Making (ML$\times$OR)},
   year      = {2026},
-  url       = {https://arxiv.org/abs/XXXX.XXXXX}
+  url       = {https://arxiv.org/abs/2611.09417}
 }
 ```
 
